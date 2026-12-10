@@ -359,17 +359,18 @@ html,body{
 }
 .fighter-tag{
   background:rgba(15,23,42,.86);color:#fff;
-  padding:4px 8px;border-radius:8px;
+  padding:3px 7px;border-radius:7px;
   border:1.5px solid #fbbf24;
-  display:flex;flex-direction:column;gap:3px;
+  display:flex;flex-direction:row;align-items:center;gap:6px;
+  font-size:9.5px;line-height:1.1;
   box-shadow:0 2px 0 rgba(0,0,0,.35);
 }
 .fighter-tag.enemy{
-  background:rgba(127,29,29,.88);border-color:#f87171;align-items:flex-end;
+  background:rgba(127,29,29,.88);border-color:#f87171;align-items:center;
 }
-.shield-segs{display:flex;gap:3px;align-items:center}
+.shield-segs{display:flex;gap:2px;align-items:center}
 .shield-seg{
-  width:18px;height:9px;border-radius:3px;
+  width:10px;height:6px;border-radius:2px;
   background:linear-gradient(180deg,#38bdf8,#0284c7);
   border:1px solid #bae6fd;
   transition:all .25s ease;
@@ -703,8 +704,8 @@ html,body{height:100dvh;height:100%;}
   overflow:hidden;background:#bfe3b4;
 }
 .map-canvas{
-  height:100% !important;width:auto !important;max-width:100% !important;max-height:100% !important;
-  aspect-ratio:480 / 853;background-size:100% 100% !important;margin:0 auto;flex-shrink:0;
+  height:100% !important;width:100% !important;max-width:100% !important;max-height:100% !important;
+  aspect-ratio:auto !important;background-size:100% 100% !important;margin:0;flex-shrink:0;
 }
 .map-route-svg{
   position:absolute;inset:0;width:100%;height:100%;
@@ -847,7 +848,7 @@ html,body{height:100dvh;height:100%;}
       <div class="battle-stage" id="battleStage">
         <div class="battle-hud">
           <div class="fighter-tag">
-            <span>👮 KHIÊN CÔNG AN (<span id="arenaShieldText">5/5</span>)</span>
+            <span>👮 KHIÊN (<span id="arenaShieldText">5/5</span>)</span>
             <div class="shield-segs" id="arenaShieldSegs"></div>
           </div>
           <div class="fighter-tag enemy">
@@ -1715,9 +1716,9 @@ const STATIONS = [
   {topic:"T03", num:3, title:"Trạm Phát Sóng Số", desc:"Thông tin cá nhân & quyền riêng tư", enemy:"TIN TẶC DỮ LIỆU", enemyInfo:"Đeo ba lô ăng-ten thu phát sóng âm, săn lùng mật khẩu và mã OTP của học sinh!", icon:"📡", vKey:"antenna", atkType:"sonic", proj:"📡", aura:"", x:42, y:62, vx:32, vy:65, face:"right", side:"right"},
   {topic:"T04", num:4, title:"Sân Khấu Loa Phóng", desc:"Ngăn chặn bắt nạt mạng", enemy:"KẺ BẮT NẠT", enemyInfo:"Dân chơi cầm loa phóng thanh chuyên chế giễu, bôi nhọ và lan truyền tin xấu!", icon:"📢", vKey:"bully", atkType:"shout", proj:"📢", aura:"", x:56, y:51, vx:71, vy:54, face:"left", side:"left"},
   {topic:"T05", num:5, title:"Tháp Bóng Tối", desc:"Vững tâm lý & lên tiếng", enemy:"KẺ THAO TÚNG", enemyInfo:"Gây sợ hãi, khiến nạn nhân tự trách mình và không dám lên tiếng!", icon:"🗣️", vKey:"tempter", atkType:"proj", proj:"⚡", aura:"", x:45, y:42, vx:31, vy:45, face:"right", side:"right"},
-  {topic:"T06", num:6, title:"Bán Cầu Mã Độc", desc:"Xử lý sự cố & bẫy mã độc", enemy:"BẪY MÃ ĐỘC", enemyInfo:"Điều khiển virus mã độc màu xanh, phát tán link lạ và bẫy tống tiền qua mạng!", icon:"🦠", vKey:"hacker", atkType:"virus", proj:"🦠", aura:"", x:55, y:30, vx:71, vy:32, face:"left", side:"left"},
-  {topic:"T07", num:7, title:"Ngôi Nhà Lồng Sắt", desc:"Hỗ trợ bạn bè kết nối", enemy:"KẺ CÔ LẬP", enemyInfo:"Mặc áo trùm đầu cầm xích sắt, chuyên cô lập bạn bè khỏi cha mẹ, thầy cô và tổng đài 111!", icon:"⛓️", vKey:"isolator", atkType:"whip", proj:"⛓️", aura:"", x:46, y:21, vx:35, vy:24, face:"right", side:"right"},
-  {topic:"T08", num:8, title:"Thành Trì An Toàn Số", desc:"Thử thách tổng hợp cuối cùng", enemy:"TRÙM CUỐI MẠNG", enemyInfo:"Mặc vest đen, đeo kính râm, cầm gậy chỉ huy và bộ đàm điều khiển mọi chiêu trò lừa đảo!", icon:"🕶️", vKey:"boss", atkType:"melee", proj:"🦯", aura:"", isFinish:true, x:50, y:16, vx:50, vy:12, face:"left", side:"right"}
+  {topic:"T06", num:6, title:"Bán Cầu Mã Độc", desc:"Xử lý sự cố & bẫy mã độc", enemy:"BẪY MÃ ĐỘC", enemyInfo:"Điều khiển virus mã độc màu xanh, phát tán link lạ và bẫy tống tiền qua mạng!", icon:"🦠", vKey:"hacker", atkType:"virus", proj:"🦠", aura:"", x:57, y:33, vx:73, vy:34, face:"left", side:"left"},
+  {topic:"T07", num:7, title:"Ngôi Nhà Lồng Sắt", desc:"Hỗ trợ bạn bè kết nối", enemy:"KẺ CÔ LẬP", enemyInfo:"Mặc áo trùm đầu cầm xích sắt, chuyên cô lập bạn bè khỏi cha mẹ, thầy cô và tổng đài 111!", icon:"⛓️", vKey:"isolator", atkType:"whip", proj:"⛓️", aura:"", x:39, y:24, vx:29, vy:26, face:"right", side:"right"},
+  {topic:"T08", num:8, title:"Thành Trì An Toàn Số", desc:"Thử thách tổng hợp cuối cùng", enemy:"TRÙM CUỐI MẠNG", enemyInfo:"Mặc vest đen, đeo kính râm, cầm gậy chỉ huy và bộ đàm điều khiển mọi chiêu trò lừa đảo!", icon:"🕶️", vKey:"boss", atkType:"melee", proj:"🦯", aura:"", isFinish:true, x:56, y:13, vx:50, vy:9, face:"left", side:"left"}
 ];
 
 const KMM_OFFLINE_FILES = [
